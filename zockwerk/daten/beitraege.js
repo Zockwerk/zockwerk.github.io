@@ -4,6 +4,11 @@
    [Link-Text](#fehler/F-003) springt in der Hilfe, [Link-Text](https://…) öffnet eine Webseite. Englisch darf fehlen (dann Deutsch). */
 window.ZH = window.ZH || {};
 ZH.posts = [
+  { id: 'b27', d: '2026-12-03', k: 'neu', ic: 'star',
+    de: { t: 'Zockmix ist da – im Google Play Store!',
+      x: 'Es ist so weit: **Zockmix** gibt es jetzt im Google Play Store – in Deutschland, Österreich, der Schweiz und Luxemburg.\n\n- 64 Spiele, Lern-Begleiter Lumi und viel mehr\n- ohne Werbung, ohne In-App-Käufe, ohne Internet\n\nFrag deine Eltern, ob ihr Zockmix holen dürft: [Zockmix im Play Store ansehen](https://play.google.com/store/apps/details?id=de.zockmix.app)\n\nDanke an alle Tester und an alle, die Fehler gemeldet und Ideen geschickt haben – ohne euch wäre Zockmix nicht so gut geworden!' },
+    en: { t: 'Zockmix is here – on Google Play!',
+      x: 'It’s finally here: **Zockmix** is now on the Google Play Store – in Germany, Austria, Switzerland and Luxembourg.\n\n- 64 games, learning buddy Lumi and lots more\n- no ads, no in-app purchases, no internet needed\n\nAsk your parents if you can get it: [See Zockmix on Google Play](https://play.google.com/store/apps/details?id=de.zockmix.app)\n\nThank you to all testers and everyone who reported bugs or sent ideas – Zockmix wouldn’t be this good without you!' } },
   { id: 'b26', d: '2026-11-20', k: 'neu', ic: 'castle',
     de: { t: 'Insel-Wacht: Tower-Defense ganz neu in 3D',
       x: 'Unser Tower-Defense ist ganz neu und heißt jetzt **Insel-Wacht**.\n\n- Jedes Level ist eine schwebende 3D-Insel – mit einem Finger drehen, mit zwei zoomen\n- Türme aus bis zu 3 Bausteinen stapeln: Feuer + Wind = Feuerwirbel, Eis + Blitz = Hagelsturm und noch 14 weitere Kombis\n- Tore, Zugbrücken und Weichen umschalten und die Monster auf lange Umwege schicken\n- 100 Level in 10 Ländern, 10 Bosse, Werkstatt mit Erfindungen und Endlos-Inseln' },

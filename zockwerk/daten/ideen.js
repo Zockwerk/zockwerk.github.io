@@ -3,9 +3,9 @@
    by Helfer-ids (wer die Idee hatte – gibt Punkte), de/en { t Titel, x Text, r Antwort/Grund vom Entwickler }. */
 window.ZH = window.ZH || {};
 ZH.ideas = [
-  { id: 'I-001', s: 'arbeit', a: 'app', d: '2026-10-28', by: [],
-    de: { t: 'Zockmix im Google Play Store', x: 'Zockmix soll ganz normal im Play Store zu finden sein.', r: 'Ich bereite gerade alles vor – zuerst kommt ein Test mit Testern.' },
-    en: { t: 'Zockmix on Google Play', x: 'Zockmix should be easy to find in the Play Store.', r: 'I’m getting everything ready – a test with testers comes first.' } },
+  { id: 'I-001', s: 'fertig', a: 'app', d: '2026-10-28', u: '2026-12-03', by: [],
+    de: { t: 'Zockmix im Google Play Store', x: 'Zockmix soll ganz normal im Play Store zu finden sein.', r: 'Geschafft! Seit dem 3. Dezember 2026 ist Zockmix im Play Store.' },
+    en: { t: 'Zockmix on Google Play', x: 'Zockmix should be easy to find in the Play Store.', r: 'Done! Zockmix has been on Google Play since December 3, 2026.' } },
   { id: 'I-002', s: 'idee', a: 'sim', d: '2026-10-20', by: [],
     de: { t: 'PC-Simulator: Start-Jahr selbst wählen', x: 'Zum Beispiel schon 1993 mit dem allerersten PC anfangen.', r: 'Gute Idee! Dafür brauche ich noch Bauteile und 3D-Modelle aus der alten Zeit.' },
     en: { t: 'PC simulator: choose your start year', x: 'For example, start as early as 1993 with the very first PC.', r: 'Great idea! For that I still need parts and 3D models from the old days.' } },
