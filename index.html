@@ -6,7 +6,21 @@
 <title>Zockmix: 64 Spiele in einer App</title>
 <meta name="description" content="Zockmix: 64 Spiele, ein Haustier, über 100 Spielzeuge zum Entspannen, ein 3D-Baukasten, Musik und Malen. Ohne Werbung, ohne Käufe in der App, ohne Internet.">
 <meta name="theme-color" content="#fff7ec">
-<link rel="icon" href="zockmix-symbol.png">
+<link rel="canonical" href="https://zockwerk.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Zockmix">
+<meta property="og:url" content="https://zockwerk.github.io/">
+<meta property="og:title" content="Zockmix: 64 Spiele in einer App">
+<meta property="og:description" content="Ein Haustier, über 100 Spielzeuge zum Entspannen, ein 3D-Baukasten, Musik und Malen. Ohne Werbung, ohne Käufe in der App, ohne Internet.">
+<meta property="og:image" content="https://zockwerk.github.io/img/teilen.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Zockmix auf zwei Handys: Startseite mit allen Spielen und Tor-Truppe">
+<meta property="og:locale" content="de_DE">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/symbol.png">
+<link rel="apple-touch-icon" href="img/symbol.png">
 <link rel="preload" href="fonts/lilita-one.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 <script src="lang.js"></script>
@@ -15,7 +29,7 @@
 </head>
 <body class="home">
 <header class="top"><div class="wrap">
-  <a class="brand" href="#" data-keep="index.html"><img src="zockmix-symbol.png" alt=""><span>Zock<b>mix</b></span></a>
+  <a class="brand" href="#" data-keep="index.html"><img src="img/symbol.png" alt="" width="36" height="36"><span>Zock<b>mix</b></span></a>
   <nav class="nav" aria-label="Seite">
     <a href="#spiele"><span lang="de">Spiele</span><span lang="en">Games</span></a>
     <a href="#mehr"><span lang="de">Mehr Spaß</span><span lang="en">More Fun</span></a>
@@ -31,28 +45,25 @@
 <main>
   <section class="hero"><div class="wrap">
     <div class="hero-text">
-      <p class="kicker"><span lang="de">Android-App · Deutsch und Englisch</span><span lang="en">Android app · English and German</span></p>
       <h1><span lang="de"><em>64</em> Spiele in einer App</span><span lang="en"><em>64</em> games in one app</span></h1>
-      <p class="lead"><span lang="de">Dazu ein Haustier, über 100 Spielzeuge zum Entspannen, ein 3D-Baukasten für Häuser und Städte, Musik, Malen und drei Firmen-Simulatoren. Alles läuft ohne Internet.</span><span lang="en">Plus a pet, over 100 relaxing toys, a 3D kit for houses and cities, music, painting and three company simulators. Everything works offline.</span></p>
+      <p class="lead"><span lang="de">Dazu ein Haustier, über 100 Spielzeuge zum Entspannen, ein 3D-Baukasten für Häuser und Städte, Musik, Malen und drei Firmen-Simulatoren.</span><span lang="en">Plus a pet, over 100 relaxing toys, a 3D kit for houses and cities, music, painting and three company simulators.</span></p>
       <div class="cta">
         <a class="btn" href="https://play.google.com/store/apps/details?id=de.zockmix.app"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg><span lang="de">Zockmix bei Google Play</span><span lang="en">Zockmix on Google Play</span></a>
         <a class="more" href="#spiele"><span lang="de">Alle Spiele ansehen</span><span lang="en">See all games</span></a>
       </div>
-      <ul class="facts">
-        <li><span lang="de">Keine Werbung</span><span lang="en">No ads</span></li>
-        <li><span lang="de">Keine Käufe in der App</span><span lang="en">No in-app purchases</span></li>
-        <li><span lang="de">Kein Internet nötig</span><span lang="en">No internet needed</span></li>
-        <li><span lang="de">Sammelt keine Daten</span><span lang="en">Collects no data</span></li>
-      </ul>
+      <p class="plain"><span lang="de">Ohne Werbung, ohne Käufe in der App und ohne Internet. Für Android-Handys und Tablets.</span><span lang="en">No ads, no in-app purchases and no internet needed. For Android phones and tablets.</span></p>
     </div>
     <div class="stage" aria-hidden="true">
       <div class="sunball"></div>
-      <div class="phone back"><img lang="de" src="img/de-squad.jpg" alt="" width="360" height="780"><img lang="en" src="img/en-squad.jpg" alt="" width="360" height="780" loading="lazy"></div>
-      <div class="phone front"><img lang="de" src="img/de-hub.jpg" alt="" width="360" height="780"><img lang="en" src="img/en-hub.jpg" alt="" width="360" height="780" loading="lazy"></div>
-      <span class="tile float f1" data-n="11"></span>
-      <span class="tile float f2" data-n="42"></span>
-      <span class="tile float f3" data-n="15"></span>
-      <span class="tile float f4" data-n="56"></span>
+      <div class="phone back"><img lang="de" src="img/de-hub.jpg" alt="" width="360" height="780"><img lang="en" src="img/en-hub.jpg" alt="" width="360" height="780" loading="lazy"></div>
+      <div class="phone front">
+        <video class="vid" muted loop playsinline preload="none" width="432" height="936" poster="img/spiel-de.jpg"
+          data-de="img/spiel-de" data-en="img/spiel-en"></video>
+      </div>
+      <span class="tile float f1" data-n="11" style="background-position:11.11% 14.29%"></span>
+      <span class="tile float f2" data-n="42" style="background-position:22.22% 57.14%"></span>
+      <span class="tile float f3" data-n="15" style="background-position:55.56% 14.29%"></span>
+      <span class="tile float f4" data-n="56" style="background-position:66.67% 71.43%"></span>
     </div>
   </div></section>
 
@@ -75,65 +86,77 @@
   <section class="extra" id="mehr"><div class="wrap">
     <div class="head">
       <h2><span lang="de">Mehr Spaß</span><span lang="en">More Fun</span></h2>
-      <p><span lang="de">Unter „Mehr Spaß“ stecken zehn Bereiche, jeder wie eine kleine App für sich.</span><span lang="en">“More Fun” holds ten sections, each one like a small app of its own.</span></p>
+      <p><span lang="de">Unter „Mehr Spaß“ stecken zehn Bereiche, jeder wie eine kleine App für sich.</span><span lang="en">“More Fun” holds ten sections, each one like a small app of its own.</span>
+        <span class="jsonly"><span lang="de">Tipp einen an, dann zeigt ihn das Handy.</span><span lang="en">Tap one to see it on the phone.</span></span></p>
     </div>
-    <div class="areas">
-      <article><span class="tile" data-n="64"></span><div><h3>Zocki</h3>
-        <p lang="de">Ein Haustier zum Kümmern: füttern, baden, Zimmer einrichten und im Laden einkaufen. Zocki lernt acht Kunststücke, von der Verbeugung bis zum Salto rückwärts.</p>
-        <p lang="en">A pet to look after: feed it, bathe it, decorate its rooms and go shopping. Zocki can learn eight tricks, from a bow to a backflip.</p></div></article>
-      <article><span class="tile" data-n="68"></span><div><h3>Chillmix</h3>
-        <p lang="de">Über 100 Spielzeuge zum Entspannen, jedes mit eigenem Geräusch: Folie abziehen, Steine übers Wasser hüpfen lassen, Gemüse schneiden, die Katze streicheln.</p>
-        <p lang="en">Over 100 relaxing toys, each with its own sound: peel off screen protectors, skip stones, slice veggies, pet the cat.</p></div></article>
-      <article><span class="tile" data-n="69"></span><div><h3>Baumix</h3>
-        <p lang="de">Häuser und ganze Städte in 3D bauen, einrichten und danach selbst durchlaufen. Mit Karussell, Hüpfburg und Rennwagen-Bett.</p>
-        <p lang="en">Build houses and whole cities in 3D, furnish them and then walk through them yourself. With a merry-go-round, a bouncy castle and a race car bed.</p></div></article>
-      <article><span class="tile" data-n="73"></span><div><h3 lang="de">Insel-Wacht</h3><h3 lang="en">Isle Guard</h3>
-        <p lang="de">Stell Türme auf deine Insel, staple sie in die Höhe und halte die Monster-Wellen auf. Jedes Land hat sein eigenes Wetter.</p>
-        <p lang="en">Place towers on your island, stack them up high and stop the monster waves. Every land has its own weather.</p></div></article>
-      <article><span class="tile" data-n="74"></span><div><h3>Spukmix</h3>
-        <p lang="de">Bau dein Zimmer aus und halte bis zum Morgen durch, 100 Nächte lang. Allein, zu zweit oder als Monster.</p>
-        <p lang="en">Upgrade your room and hold out until morning, for 100 nights. Alone, with two players or as the monster.</p></div></article>
-      <article><span class="tile" data-n="70"></span><div><h3 lang="de">Drei Simulatoren</h3><h3 lang="en">Three simulators</h3>
-        <p lang="de">Gründe eine Firma für Handys, PCs oder Spielkonsolen. Entwickle Geräte, bring sie auf den Markt und lass die Konkurrenz hinter dir.</p>
-        <p lang="en">Start a company for phones, PCs or game consoles. Design devices, launch them and leave your rivals behind.</p></div></article>
-      <article><span class="tile" data-n="65"></span><div><h3>Beatmix</h3>
-        <p lang="de">Beats bauen, Klavier spielen und Lieder lernen. Mit Effekten wie Echo oder Unterwasser und einer Band, die mitspielt.</p>
-        <p lang="en">Make beats, play the piano and learn songs. With effects like echo or underwater, and a band that plays along.</p></div></article>
-      <article><span class="tile" data-n="66"></span><div><h3>Malmix</h3>
-        <p lang="de">Malen, Ausmalbilder und Pixel-Kunst. Mit zwei Fingern zoomen, eigene Farben mischen und alles in der Galerie sammeln.</p>
-        <p lang="en">Draw, color in pictures and make pixel art. Zoom with two fingers, mix your own colors and keep everything in the gallery.</p></div></article>
-      <article><span class="tile" data-n="67"></span><div><h3>Quizmix</h3>
-        <p lang="de">Quiz-Fragen zu vielen Themen, allein oder als Duell an einem Handy. Die letzte Frage ist ein großes Finale.</p>
-        <p lang="en">Quiz questions on lots of topics, alone or as a duel on one phone. The last question is a big finale.</p></div></article>
-      <article><span class="tile" data-n="75"></span><div><h3>Lernmix <span class="tag" lang="en">German only</span></h3>
-        <p lang="de">Lernen mit dem Chamäleon Lumi: 800 Lektionen für Klasse 1 bis 10, ein Vokabeltrainer und ein Planer für die Hausaufgaben.</p>
-        <p lang="en">Learning with Lumi the chameleon for German schools: 800 lessons for grades 1 to 10. Only available in German.</p></div></article>
+    <div class="show" id="show">
+      <div class="pane" id="pane" style="--c:#ffbfd9" aria-hidden="true">
+        <div class="dev" id="dev" data-o="p">
+          <div class="scr">
+            <img class="pi" lang="de" src="img/mehr/zocki-de.webp" alt="" width="500" height="1083" loading="lazy">
+            <img class="pi" lang="en" src="img/mehr/zocki-en.webp" alt="" width="500" height="1083" loading="lazy">
+            <img class="li" lang="de" alt="" width="1083" height="500" loading="lazy">
+            <img class="li" lang="en" alt="" width="1083" height="500" loading="lazy">
+          </div>
+        </div>
+      </div>
+      <ul class="alist" id="alist">
+        <li class="on" data-a="zocki" data-o="p" data-c="#ffbfd9"><button type="button" aria-expanded="true"><span class="tile" data-n="64" style="background-position:44.44% 85.71%"></span><span class="nm">Zocki</span></button>
+          <div class="txt"><p lang="de">Ein Haustier zum Kümmern: füttern, baden, Zimmer einrichten und im Laden einkaufen. Zocki lernt acht Kunststücke, von der Verbeugung bis zum Salto rückwärts.</p>
+          <p lang="en">A pet to look after: feed it, bathe it, decorate its rooms and go shopping. Zocki can learn eight tricks, from a bow to a backflip.</p></div></li>
+        <li data-a="chill" data-o="p" data-c="#cfc2ff"><button type="button" aria-expanded="false"><span class="tile" data-n="68" style="background-position:88.89% 85.71%"></span><span class="nm">Chillmix</span></button>
+          <div class="txt"><p lang="de">Über 100 Spielzeuge zum Entspannen, jedes mit eigenem Geräusch: Folie abziehen, Steine übers Wasser hüpfen lassen, Gemüse schneiden, die Katze streicheln.</p>
+          <p lang="en">Over 100 relaxing toys, each with its own sound: peel off screen protectors, skip stones, slice veggies, pet the cat.</p></div></li>
+        <li data-a="bau" data-o="l" data-c="#b5e48c"><button type="button" aria-expanded="false"><span class="tile" data-n="69" style="background-position:100% 85.71%"></span><span class="nm">Baumix</span></button>
+          <div class="txt"><p lang="de">Häuser und ganze Städte in 3D bauen, einrichten und danach selbst durchlaufen. Mit Karussell, Hüpfburg und Rennwagen-Bett.</p>
+          <p lang="en">Build houses and whole cities in 3D, furnish them and then walk through them yourself. With a merry-go-round, a bouncy castle and a race car bed.</p></div></li>
+        <li data-a="insel" data-o="l" data-c="#ffb199"><button type="button" aria-expanded="false"><span class="tile" data-n="73" style="background-position:33.33% 100%"></span><span class="nm"><span lang="de">Insel-Wacht</span><span lang="en">Isle Guard</span></span></button>
+          <div class="txt"><p lang="de">Stell Türme auf deine Insel, staple sie in die Höhe und halte die Monster-Wellen auf. Jedes Land hat sein eigenes Wetter.</p>
+          <p lang="en">Place towers on your island, stack them up high and stop the monster waves. Every land has its own weather.</p></div></li>
+        <li data-a="spuk" data-o="p" data-c="#b9a3ff"><button type="button" aria-expanded="false"><span class="tile" data-n="74" style="background-position:44.44% 100%"></span><span class="nm">Spukmix</span></button>
+          <div class="txt"><p lang="de">Bau dein Zimmer aus und halte bis zum Morgen durch, 100 Nächte lang. Allein, zu zweit oder als Monster.</p>
+          <p lang="en">Upgrade your room and hold out until morning, for 100 nights. Alone, with two players or as the monster.</p></div></li>
+        <li data-a="sim" data-o="l" data-c="#9fd5ff"><button type="button" aria-expanded="false"><span class="tile" data-n="70" style="background-position:0% 100%"></span><span class="nm"><span lang="de">Drei Simulatoren</span><span lang="en">Three simulators</span></span></button>
+          <div class="txt"><p lang="de">Gründe eine Firma für Handys, PCs oder Spielkonsolen. Entwickle Geräte, bring sie auf den Markt und lass die Konkurrenz hinter dir.</p>
+          <p lang="en">Start a company for phones, PCs or game consoles. Design devices, launch them and leave your rivals behind.</p></div></li>
+        <li data-a="beat" data-o="p" data-c="#dcb6ff"><button type="button" aria-expanded="false"><span class="tile" data-n="65" style="background-position:55.56% 85.71%"></span><span class="nm">Beatmix</span></button>
+          <div class="txt"><p lang="de">Beats bauen, Klavier spielen und Lieder lernen. Mit Effekten wie Echo oder Unterwasser und einer Band, die mitspielt.</p>
+          <p lang="en">Make beats, play the piano and learn songs. With effects like echo or underwater, and a band that plays along.</p></div></li>
+        <li data-a="mal" data-o="p" data-c="#ffd08a"><button type="button" aria-expanded="false"><span class="tile" data-n="66" style="background-position:66.67% 85.71%"></span><span class="nm">Malmix</span></button>
+          <div class="txt"><p lang="de">Malen, Ausmalbilder und Pixel-Kunst. Mit zwei Fingern zoomen, eigene Farben mischen und alles in der Galerie sammeln.</p>
+          <p lang="en">Draw, color in pictures and make pixel art. Zoom with two fingers, mix your own colors and keep everything in the gallery.</p></div></li>
+        <li data-a="quiz" data-o="p" data-c="#8fe3da"><button type="button" aria-expanded="false"><span class="tile" data-n="67" style="background-position:77.78% 85.71%"></span><span class="nm">Quizmix</span></button>
+          <div class="txt"><p lang="de">Quiz-Fragen zu vielen Themen, allein oder als Duell an einem Handy. Die letzte Frage ist ein großes Finale.</p>
+          <p lang="en">Quiz questions on lots of topics, alone or as a duel on one phone. The last question is a big finale.</p></div></li>
+        <li data-a="lern" data-o="p" data-c="#a8e6bd"><button type="button" aria-expanded="false"><span class="tile" data-n="75" style="background-position:55.56% 100%"></span><span class="nm">Lernmix <span class="tag" lang="en">German only</span></span></button>
+          <div class="txt"><p lang="de">Lernen mit dem Chamäleon Lumi: 800 Lektionen für Klasse 1 bis 10, ein Vokabeltrainer und ein Planer für die Hausaufgaben.</p>
+          <p lang="en">Learning with Lumi the chameleon for German schools: 800 lessons for grades 1 to 10. Only available in German.</p></div></li>
+      </ul>
+      <div class="say" id="say" aria-live="polite"></div>
     </div>
   </div></section>
 
   <section class="parents" id="eltern"><div class="wrap">
     <div class="head">
       <h2><span lang="de">Für Eltern</span><span lang="en">For parents</span></h2>
-      <p><span lang="de">Zockmix kauft man einmal. Danach gibt es keine Werbung, keine Käufe in der App und kein Abo. Die App braucht kein Internet und hat weder Konten noch Chat.</span><span lang="en">You buy Zockmix once. After that there are no ads, no in-app purchases and no subscription. The app needs no internet and has no accounts and no chat.</span></p>
+      <p><span lang="de">Zockmix kauft man einmal. Danach gibt es keine Werbung, keine Käufe in der App und kein Abo.</span><span lang="en">You buy Zockmix once. After that there are no ads, no in-app purchases and no subscription.</span></p>
+      <p class="sub"><span lang="de">Hier steht alles, was Eltern meistens wissen wollen. Fehlt etwas? Schreib uns.</span><span lang="en">Here is what parents usually want to know. Something missing? Write to us.</span></p>
     </div>
-    <ul class="points">
-      <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3.5 6 7.5v8c0 6.2 4.2 10.9 10 13 5.8-2.1 10-6.8 10-13v-8z"/><path d="M11.5 16.2l3.2 3.2 6-6.4"/></svg>
-        <div><h3 lang="de">Eltern-Bereich mit PIN</h3><h3 lang="en">Parents’ area with PIN</h3>
-        <p lang="de">Alter einstellen, Spiele einzeln erlauben oder sperren und sehen, wie lange gespielt wurde.</p>
-        <p lang="en">Set the age, allow or block games one by one and see how long your child has played.</p></div></li>
-      <li><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="9" y="3.5" width="14" height="25" rx="3"/><path d="M14 24.5h4"/><path d="M12.5 13.5l3.5-3 3.5 3M16 10.8v7.7"/></svg>
-        <div><h3 lang="de">Alles bleibt auf dem Gerät</h3><h3 lang="en">Everything stays on the device</h3>
-        <p lang="de">Zockmix sammelt keine Daten und verschickt nichts. Die App hat nicht einmal die Berechtigung für das Internet.</p>
-        <p lang="en">Zockmix collects no data and sends nothing. The app does not even have permission to use the internet.</p></div></li>
-      <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 16a10 10 0 0 1 17.3-6.8M26 16A10 10 0 0 1 8.7 22.8"/><path d="M23.8 4.5v5h-5M8.2 27.5v-5h5"/></svg>
-        <div><h3 lang="de">Spielstand gesichert</h3><h3 lang="en">Progress backed up</h3>
-        <p lang="de">Auf Wunsch legt Zockmix jede Woche eine Sicherungsdatei an. Damit klappt auch der Umzug auf ein neues Handy.</p>
-        <p lang="en">If you like, Zockmix saves a backup file every week. That also makes moving to a new phone easy.</p></div></li>
-      <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 7.5c4-1.6 7.7-1.2 11 1.2v17c-3.3-2.4-7-2.8-11-1.2zM27 7.5c-4-1.6-7.7-1.2-11 1.2v17c3.3-2.4 7-2.8 11-1.2z"/></svg>
-        <div><h3 lang="de">Lernen mit Lumi</h3><h3 lang="en">Learning with Lumi</h3>
-        <p lang="de">Im Lernmix gibt es 800 Lektionen für Klasse 1 bis 10, vom Kopfrechnen bis zu Vokabeln aus dem Schulbuch.</p>
-        <p lang="en">Lernmix has 800 lessons for German schools, grades 1 to 10. It is only available in German.</p></div></li>
-    </ul>
+    <div class="sheet">
+      <div class="sh"><img src="img/symbol.png" alt="" width="40" height="40"><b>Zockmix</b><span lang="de">Steckbrief</span><span lang="en">Fact sheet</span></div>
+      <dl>
+        <div><dt><span lang="de">Werbung</span><span lang="en">Ads</span></dt><dd><span lang="de">keine</span><span lang="en">none</span></dd></div>
+        <div><dt><span lang="de">Käufe in der App</span><span lang="en">In-app purchases</span></dt><dd><span lang="de">keine, auch kein Abo</span><span lang="en">none, and no subscription</span></dd></div>
+        <div><dt><span lang="de">Internet</span><span lang="en">Internet</span></dt><dd><span lang="de">nicht nötig. Zockmix hat nicht einmal die Berechtigung dafür.</span><span lang="en">not needed. Zockmix does not even have permission to use it.</span></dd></div>
+        <div><dt><span lang="de">Konten und Chat</span><span lang="en">Accounts and chat</span></dt><dd><span lang="de">gibt es nicht</span><span lang="en">none</span></dd></div>
+        <div><dt><span lang="de">Daten</span><span lang="en">Data</span></dt><dd><span lang="de">bleiben auf dem Gerät. Zockmix verschickt nichts.</span><span lang="en">stays on the device. Zockmix sends nothing.</span></dd></div>
+        <div><dt><span lang="de">Eltern-Bereich</span><span lang="en">Parents’ area</span></dt><dd><span lang="de">mit PIN: Alter einstellen, Spiele einzeln sperren, Spielzeit ansehen</span><span lang="en">with a PIN: set the age, block single games, see the play time</span></dd></div>
+        <div><dt><span lang="de">Sicherung</span><span lang="en">Backup</span></dt><dd><span lang="de">auf Wunsch jede Woche eine Datei, auch für den Umzug auf ein neues Handy</span><span lang="en">if you like, a file every week, also for moving to a new phone</span></dd></div>
+        <div><dt><span lang="de">Lernen</span><span lang="en">Learning</span></dt><dd><span lang="de">Lernmix mit 800 Lektionen für Klasse 1 bis 10</span><span lang="en">Lernmix with 800 lessons for German schools, grades 1 to 10</span></dd></div>
+        <div><dt><span lang="de">Sprachen</span><span lang="en">Languages</span></dt><dd><span lang="de">Deutsch und Englisch, Lernmix nur auf Deutsch</span><span lang="en">English and German, Lernmix only in German</span></dd></div>
+        <div><dt><span lang="de">Geräte</span><span lang="en">Devices</span></dt><dd><span lang="de">Android-Handys und Tablets ab Android 7</span><span lang="en">Android phones and tablets, Android 7 or newer</span></dd></div>
+      </dl>
+    </div>
   </div></section>
 
   <section class="faq" id="hilfe"><div class="wrap">
@@ -143,6 +166,8 @@
     <div class="qs">
       <details><summary><span lang="de">Braucht Zockmix Internet?</span><span lang="en">Does Zockmix need the internet?</span></summary>
         <p lang="de">Nein. Alle Spiele laufen ohne Internet, auch im Flugmodus.</p><p lang="en">No. All games work offline, even in airplane mode.</p></details>
+      <details><summary><span lang="de">Läuft Zockmix auf jedem Handy?</span><span lang="en">Does Zockmix run on every phone?</span></summary>
+        <p lang="de">Zockmix läuft auf Android-Handys und Tablets ab Android 7. Für andere Systeme gibt es Zockmix nicht.</p><p lang="en">Zockmix runs on Android phones and tablets with Android 7 or newer. It is not available for other systems.</p></details>
       <details><summary><span lang="de">Wie stelle ich die Sprache um?</span><span lang="en">How do I change the language?</span></summary>
         <p lang="de">Tippe oben rechts auf das Zahnrad und wähle „Sprache · Language“. Zockmix startet dann kurz neu. Lernmix gibt es nur auf Deutsch.</p><p lang="en">Tap the gear at the top right and choose “Sprache · Language”. Zockmix restarts briefly. Lernmix is only available in German.</p></details>
       <details><summary><span lang="de">Wie sichere ich meinen Spielstand?</span><span lang="en">How do I back up my progress?</span></summary>
@@ -155,16 +180,15 @@
   </div></section>
 
   <section class="contact"><div class="wrap">
-    <div class="box">
+    <div class="cbox">
       <div>
         <h2><span lang="de">Schreib uns</span><span lang="en">Write to us</span></h2>
         <p lang="de">Fragen, Wünsche oder einen Fehler gefunden? Schick uns eine E-Mail.</p><p lang="en">Questions, ideas or found a bug? Send us an e-mail.</p>
+        <a class="mail" href="mailto:zockmix.games@gmail.com">zockmix.games@gmail.com</a>
+        <p class="zwl" lang="de">Neuigkeiten, bekannte Fehler und Ideen stehen im <a href="zockwerk/#lang=de">Zockwerk</a>.</p>
+        <p class="zwl" lang="en">News, known bugs and ideas are on <a href="zockwerk/#lang=en">Zockwerk</a>.</p>
       </div>
-      <div class="links">
-        <a class="btn light" href="mailto:zockmix.games@gmail.com">zockmix.games@gmail.com</a>
-        <a class="zw" lang="de" href="zockwerk/#lang=de"><b>Zockwerk</b> Neuigkeiten, bekannte Fehler und Ideen</a>
-        <a class="zw" lang="en" href="zockwerk/#lang=en"><b>Zockwerk</b> News, known bugs and ideas</a>
-      </div>
+      <span class="tile sticker" data-n="64" aria-hidden="true" style="background-position:44.44% 85.71%"></span>
     </div>
   </div></section>
 </main>
@@ -175,7 +199,7 @@
     <a href="impressum.html" data-keep="impressum.html"><span lang="de">Impressum</span><span lang="en">Legal notice</span></a>
     <a href="fonts/OFL-LilitaOne.txt"><span lang="de">Schrift-Lizenz</span><span lang="en">Font license</span></a>
   </nav>
-  <p><span lang="de">Alle Bilder, Figuren, Klänge und Musik sind selbst gemacht. Schrift: Lilita One (SIL Open Font License).</span><span lang="en">All graphics, characters, sounds and music are original. Font: Lilita One (SIL Open Font License).</span> © 2026 Zockwerk</p>
+  <p><span lang="de">Alle Bilder, Figuren, Klänge und Musik sind selbst gemacht. Die Bilder und Spielszenen auf dieser Seite stammen direkt aus der App. Schrift: Lilita One (SIL Open Font License).</span><span lang="en">All graphics, characters, sounds and music are original. The pictures and game scenes on this page come straight from the app. Font: Lilita One (SIL Open Font License).</span> © 2026 Zockwerk</p>
 </div></footer>
 </body>
 </html>
