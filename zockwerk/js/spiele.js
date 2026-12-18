@@ -1,5 +1,5 @@
 /* Zockwerk – Spiele und Bereiche aus Zockmix mit ihrem Platz im Bild img/kacheln.webp (10 Spalten, 8 Zeilen).
-   NICHT VON HAND ÄNDERN – wird von tools/kacheln.js erzeugt (Stand 2026-11-20, 64 Spiele).
+   NICHT VON HAND ÄNDERN – wird von tools/kacheln.js erzeugt (Stand 2026-12-18, 64 Spiele).
    games: [id, Deutsch, Englisch, Rubrik (action | knobel | strat), Bild-Nr.]   apps: [id, Deutsch, Englisch, Bild-Nr.] */
 window.ZHG = { cols: 10, rows: 8,
   games: [
@@ -30,7 +30,7 @@ window.ZHG = { cols: 10, rows: 8,
     ['pipes', 'Rohr-Meister', 'Pipe Master', 'knobel', 24],
     ['match', 'Juwelen-Tausch', 'Jewel Swap', 'knobel', 25],
     ['memory', 'Memo-Meister', 'Memo Master', 'knobel', 26],
-    ['bricks', 'Block-Puzzle', 'Block Puzzle', 'knobel', 27],
+    ['bricks', 'Turm-Baustelle', 'Tower Site', 'knobel', 27],
     ['sudoku', 'Bilder-Sudoku', 'Picture Sudoku', 'knobel', 28],
     ['bubble', 'Blasen-Schießen', 'Pop the Bubbles', 'knobel', 29],
     ['merge', 'Tier-Verschmelzen', 'Animal Merge', 'knobel', 30],
