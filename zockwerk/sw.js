@@ -3,9 +3,10 @@
    Wichtig (13.11.2026): Das Netz wird mit cache: 'no-cache' gefragt – sonst liefert der Browser bis zu 10 Minuten lang die alte Datei
    aus seinem eigenen Zwischenspeicher (GitHub Pages erlaubt 10 Minuten), und die als App installierte Seite zeigt noch die alte Fassung.
    Der Server antwortet bei unveränderten Dateien nur kurz „unverändert“ (304), das kostet kaum Daten. */
-const VER = 'zmh-19';
+const VER = 'zmh-20';
 const FILES = ['./', 'index.html', 'css/app.css', 'js/icons.js', 'js/code.js', 'js/spiele.js', 'js/app.js', 'daten/beitraege.js', 'daten/fehler.js', 'daten/ideen.js',
-  'daten/fragen.js', 'daten/helfer.js', 'daten/artikel.js', 'daten/ich.js', 'manifest.webmanifest', 'img/kacheln.webp', 'img/tor-truppe-alt.webp', 'img/tor-truppe-neu.webp', 'img/icon-192.png', 'img/icon-512.png', 'fonts/lilita-one.woff2'];
+  'daten/fragen.js', 'daten/helfer.js', 'daten/artikel.js', 'daten/ich.js', 'manifest.webmanifest', 'img/kacheln.webp', 'img/startseite.webp', 'img/tor-truppe-alt.webp', 'img/tor-truppe-neu.webp',
+  'img/ideen/neue-spiele.webp', 'img/ideen/weltraum.webp', 'img/ideen/insel.webp', 'img/ideen/pokal.webp', 'img/ideen/suche-de.webp', 'img/ideen/suche-en.webp', 'img/icon-192.png', 'img/icon-512.png', 'fonts/lilita-one.woff2'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VER).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
@@ -15,6 +16,7 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   const r = e.request;
   if (r.method !== 'GET' || new URL(r.url).origin !== location.origin) return;
+  if (/\.mp4$/.test(new URL(r.url).pathname)) return;   // Filme lädt der Browser stückweise (206), das passt nicht in den Speicher. Ohne Netz steht dann das Standbild da.
   e.respondWith(fetch(r, { cache: 'no-cache' }).then(res => {
     if (res.ok) { const copy = res.clone(); caches.open(VER).then(c => c.put(r, copy)); }
     return res;

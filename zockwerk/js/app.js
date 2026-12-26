@@ -17,6 +17,7 @@
     del(k) { try { localStorage.removeItem('zmh-' + k); } catch (e) { /* egal */ } }
   };
   const RM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const infoUrl = f => INFO + (f || '') + '#' + (EN ? 'en' : 'de');   // die große Zockmix-Seite, gleich in der richtigen Sprache
 
   // ---------- Sprache ----------
   let EN = (() => { const l = LS.get('lang', ''); return l ? l === 'en' : !/^de/i.test(navigator.language || 'de'); })();
@@ -65,7 +66,7 @@
     const t = l.find(t => w.includes(fold(t.de)) || w.includes(fold(t.en)));
     return t ? t.id : '';
   }
-  const thumb = x => { const g = gameOf(x); return g ? art(g) : areaArt(x.a); };
+  const thumb = x => { const g = gameOf(x); return g ? art(g) : areaArt(x.id[0] === 'I' ? 'sonst' : x.a); };
   // Stand: [Farbe des Schildes (css .tag.<name>), Deutsch, Englisch]
   const BS = { offen: ['rot', 'Gemeldet', 'Reported'], pruef: ['', 'Wird geprüft', 'Checking'], arbeit: ['blau', 'Wird repariert', 'Being fixed'], fertig: ['gruen', 'Behoben', 'Fixed'], kein: ['grau', 'Kein Fehler', 'Not a bug'] };
   const IS = { idee: ['lila', 'Idee', 'Idea'], geplant: ['', 'Geplant', 'Planned'], arbeit: ['blau', 'In Arbeit', 'In progress'], fertig: ['gruen', 'Fertig', 'Done'], nein: ['grau', 'Passt nicht', 'Not planned'] };
@@ -174,7 +175,7 @@
   const page = (h, sub, right, more) => '<section class="page"><div class="wrap two"><div class="head"><h1>' + h + '</h1><p>' + sub + '</p>' + (more || '') + '</div><div>' + right + '</div></div></section>' + foot();
   // Fuß jeder Seite: Impressum und Datenschutz müssen von überall erreichbar sein
   function foot() {
-    const l = (f, de, en) => '<a href="' + INFO + f + '#' + (EN ? 'en' : 'de') + '" target="_blank" rel="noopener">' + T(de, en) + '</a>';
+    const l = (f, de, en) => '<a href="' + infoUrl(f) + '" target="_blank" rel="noopener">' + T(de, en) + '</a>';
     return '<footer><div class="wrap">' + l('', 'Zockmix-Webseite', 'Zockmix website') + l('datenschutz.html', 'Datenschutz', 'Privacy') + l('impressum.html', 'Impressum', 'Legal notice') +
       '<p>' + T('Das Zockwerk sammelt keine Daten. Es gibt keine Anmeldung, keine Cookies und keine Statistik. Nur dein Handy merkt sich deine Sprache, deinen Entwurf beim Melden, dein Lieblingsspiel, deine Likes und deinen Helfer-Code.',
         'Zockwerk collects no data. There’s no sign-up, no cookies and no statistics. Only your phone remembers your language, your report draft, your favorite game, your likes and your helper code.') +
@@ -214,7 +215,7 @@
   const PAGES = { artikel: 'start' };
   const tabOf = v => PAGES[v] || v;
   let cur = '', focusId = '';
-  const st = { bf: 'alle', ba: '', bq: '', idf: 'alle', thx: false, burst: false, gq: '', allPosts: false, favPick: false, fq: '' };
+  const st = { bf: 'alle', ba: '', bq: '', thx: false, burst: false, gq: '', allPosts: false, favPick: false, fq: '' };
   const D0 = () => ({ k: 'fehler', ref: '', a: '', g: '', w: '', x: '', st: '', oft: '', dev: '', ver: '', log: '', nick: '', pub: false });
   let draft = Object.assign(D0(), LS.get('draft', {}) || {});
   let saveT = 0;
@@ -222,6 +223,14 @@
 
   // ---------- Kopf und Leiste ----------
   // Handy und Tablet: Leiste unten (#tabs, mit Symbolen). Ab 900 px Breite: dieselben Reiter oben im Kopf (#nav, nur Wörter).
+  // Die helle Markierung (.mark) gleitet zum neuen Reiter: hier nur Platz und Breite, das Gleiten macht css/app.css
+  function mark(el) {
+    const a = $('a[aria-current]', el), m = $('.mark', el); if (!a || !m || !a.offsetWidth) return;
+    if (!m.style.width) { m.style.transition = 'none'; requestAnimationFrame(() => requestAnimationFrame(() => { m.style.transition = ''; })); }   // beim ersten Mal steht sie gleich richtig
+    m.style.width = a.offsetWidth + 'px'; m.style.transform = 'translateX(' + a.offsetLeft + 'px)';
+  }
+  document.addEventListener('error', e => { const s = e.target.closest && e.target.closest('.shot'); if (s) s.remove(); }, true);   // ohne Netz: Fehlt das Bild zu einem Tipp, bleibt nur der Text
+  window.addEventListener('resize', () => { mark($('#tabs')); mark($('#nav')); });
   function paintChrome() {
     document.documentElement.lang = EN ? 'en' : 'de';
     const ct = tabOf(cur), ti = cur === 'artikel' ? T('Tipps', 'Tips') : cur === 'start' ? '' : T(TL[cur][1], TL[cur][2]);
@@ -229,37 +238,40 @@
     $$('.langsw button').forEach(b => b.setAttribute('aria-pressed', String((b.dataset.l === 'en') === EN)));
     [['#tabs', 1], ['#nav', 0]].forEach(([s, ic]) => {
       const el = $(s);
-      if (!el.firstChild) el.innerHTML = TABS.map(t => '<a href="#' + t + '" data-tab="' + t + '"' + (ic && t === 'melden' ? ' class="mid"' : '') + '>' + (ic ? I(TL[t][0]) : '') + '<span></span><b class="dot" hidden></b></a>').join('');
+      if (!el.firstChild) el.innerHTML = '<i class="mark" aria-hidden="true"></i>' + TABS.map(t => '<a href="#' + t + '" data-tab="' + t + '"' + (ic && t === 'melden' ? ' class="mid"' : '') + '>' + (ic ? I(TL[t][0]) : '') + '<span></span><b class="dot" hidden></b></a>').join('');
       $$('a', el).forEach(a => {
         const t = a.dataset.tab, on = t === ct;
         $('span', a).textContent = T(TL[t][1], TL[t][2]);
         if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
         $('.dot', a).hidden = !(dots[t] && !on);
       });
+      mark(el);
     });
   }
 
   // ---------- Reiter: Start ----------
   const li = (h, x, d) => '<li><a href="' + h + '">' + esc(F(x, 't')) + '</a>' + (d ? ' <small>' + fmtDate(d) + '</small>' : '') + '</li>';
   function vStart() {
-    const act = bugs.filter(ACT), fixed = bugs.filter(b => b.s === 'fertig'), done = ideas.filter(x => x.s === 'fertig'), now = F(dev, 'now');
+    const act = bugs.filter(ACT), baue = ideas.filter(x => x.s === 'arbeit');
     // Zuletzt fertig: behobene Fehler und umgesetzte Ideen gemischt, Neuestes zuerst (jeder sieht hier, was aus den Meldungen geworden ist)
-    const last = fixed.map(b => ({ x: b, h: '#fehler/' + b.id, d: b.f || b.d })).concat(done.map(x => ({ x, h: '#ideen/' + x.id, d: x.u || x.d })))
+    const last = bugs.filter(b => b.s === 'fertig').map(b => ({ x: b, h: '#fehler/' + b.id, d: b.f || b.d })).concat(ideas.filter(x => x.s === 'fertig').map(x => ({ x, h: '#ideen/' + x.id, d: x.u || x.d })))
       .sort((a, b) => String(b.d).localeCompare(String(a.d))).slice(0, 3);
-    const row = (de, en, v) => '<div><dt>' + T(de, en) + '</dt><dd>' + v + '</dd></div>';
+    const row = (de, en, v) => '<div><dt>' + T(de, en) + '</dt><dd>' + v + '</dd></div>', wann = vorZeit(ALT);
     const tips = guides.filter(a => a.a !== 'app').concat(guides.filter(a => a.a === 'app')).slice(0, 4);
     return '<section class="hero"><div class="wrap"><div class="hero-text">' + (prevSeen ? '<p class="hey">' + hello() + '</p>' : '') +
-      '<h1>' + T('Hier baue ich <em>Zockmix</em>', 'This is where I build <em>Zockmix</em>') + '</h1>' +
+      '<h1>' + T('Hier baue ich ', 'This is where I build ') + '<a href="' + infoUrl() + '">Zockmix</a></h1>' +
       '<p class="lead">' + T('Was ist neu, was ist kaputt und was kommt als Nächstes? Das steht alles hier. Und wenn dir etwas auffällt, schreib mir.',
         'What’s new, what’s broken and what’s next? It’s all here. And if you notice something, write to me.') + '</p>' +
+      '<a class="was" href="' + infoUrl() + '"><span class="mini">' + ['squad', 'golf', 'zocki'].map(id => art(id)).join('') + '</span><span><b>' + T('Was ist Zockmix?', 'What is Zockmix?') + '</b><small>' +
+        T('64 Spiele in einer App. Hier siehst du sie.', '64 games in one app. See them here.') + '</small></span></a>' +
       '<div class="cta"><a class="btn" href="#melden" data-k="fehler">' + I('pencil') + T('Fehler melden', 'Report a bug') + '</a><a class="more" href="#melden" data-k="idee"><span>' + T('Idee schicken', 'Send an idea') + '</span></a></div>' +
       '<p class="plain">' + T('Ohne Anmeldung. Deine Nachricht geht als <span class="nb">E-Mail</span> an mich, sonst nirgendwohin.', 'No sign-up. Your message goes to me by <span class="nb">e-mail</span> and nowhere else.') +
       ' <button class="lk" id="instBtn"' + (instEv ? '' : ' hidden') + '>' + T('Als App aufs Handy legen', 'Put it on your phone as an app') + '</button></p>' + since() + '</div>' +
-      '<div class="ba"><p class="cap"><b>' + T('So sah Tor-Truppe im September aus.', 'This was Gate Squad in September.') + '</b> ' + T('Zieh am Griff.', 'Drag the handle.') + '</p><span class="sunball" aria-hidden="true"></span>' +
-      '<div class="phone"><div class="bas"><img src="img/tor-truppe-neu.webp" width="624" height="1352" alt="' + T('Tor-Truppe heute: eine 3D-Stadt mit Hochhäusern, Autos und Straßenlampen', 'Gate Squad today: a 3D city with skyscrapers, cars and street lamps') + '">' +
-      '<img class="old" src="img/tor-truppe-alt.webp" width="624" height="1352" alt="' + T('Tor-Truppe im September: eine flache grüne Wiese mit einer Straße', 'Gate Squad in September: a flat green meadow with a road') + '">' +
-      '<input type="range" id="bar" min="0" max="100" step="0.5" value="50" aria-label="' + T('September oder heute', 'September or today') + '"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6.5L4 12l5 5.5M15 6.5L20 12l-5 5.5"/></svg></i></div></div>' +
-      '<span class="stk a" aria-hidden="true">September</span><span class="stk b" aria-hidden="true">' + T('Heute', 'Today') + '</span></div></div></section>' +
+      '<div class="ba"><p class="cap"><b>' + T('So sah Tor-Truppe ' + wann + ' aus.', 'This was Gate Squad ' + wann + '.') + '</b> ' + T('Zieh am Griff.', 'Drag the handle.') + '</p><span class="sunball" aria-hidden="true"></span>' +
+      '<div class="phone"><div class="bas">' + film('neu', '', T('Tor-Truppe heute: eine verschneite 3D-Stadt mit Autos und Tannen', 'Gate Squad today: a snowy 3D city with cars and fir trees')) +
+      film('alt', 'old', T('Tor-Truppe ' + wann + ': eine flache grüne Wiese mit einer Straße', 'Gate Squad ' + wann + ': a flat green meadow with a road')) +
+      '<input type="range" id="bar" min="0" max="100" step="0.5" value="50" aria-label="' + T(wann + ' oder heute', wann + ' or today') + '"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6.5L4 12l5 5.5M15 6.5L20 12l-5 5.5"/></svg></i></div></div>' +
+      '<span class="stk a" aria-hidden="true">' + esc(wann.charAt(0).toUpperCase() + wann.slice(1)).replace(/ (\S+)$/, '<br>$1') + '</span><span class="stk b" aria-hidden="true">' + T('Heute', 'Today') + '</span></div></div></section>' +
 
       '<section class="news" id="hnews"><div class="wrap"><h2>' + T('Neuigkeiten', 'News') + '</h2><div class="posts">' + posts.slice(0, st.allPosts ? posts.length : PN).map(post).join('') +
       (!st.allPosts && posts.length > PN ? '<button class="wide" id="pmore">' + T('Ältere Neuigkeiten', 'Older news') + ' (' + (posts.length - PN) + ')</button>' : '') + '</div></div></section>' +
@@ -267,12 +279,10 @@
       '<section class="sec"><div class="wrap two"><div class="head"><h2>' + T('Stand heute', 'Where things stand') + '</h2><p>' +
       T('Was ihr mir schreibt, landet hier. So siehst du, was daraus geworden ist.', 'What you write to me ends up here, so you can see what became of it.') + '</p></div>' +
       '<div class="sheet"><div class="sh"><img src="img/icon-192.png" alt="" width="40" height="40"><b>Zockmix</b></div><dl>' +
-      (now ? row('Gerade baue ich', 'Working on', inl(now)) : '') +
+      (baue.length ? row('Gerade baue ich', 'Working on', '<ul>' + baue.slice(0, 3).map(x => li('#ideen/' + x.id, x)).join('') + '</ul>' + (baue.length > 3 ? '<a href="#ideen">' + T('Alles, was gerade entsteht', 'Everything in the works') + '</a>' : '')) : '') +
       row('Noch kaputt', 'Still broken', act.length ? '<ul>' + act.slice(0, 4).map(b => li('#fehler/' + b.id, b)).join('') + '</ul>' + (act.length > 4 ? '<a href="#fehler">' + T('Alle ' + act.length, 'All ' + act.length) + '</a>' : '')
         : T('Gerade ist kein Fehler bekannt.', 'No known bugs right now.')) +
-      (last.length ? row('Zuletzt fertig', 'Recently done', '<ul>' + last.map(e => li(e.h, e.x, e.d)).join('') + '</ul>') : '') +
-      row('Bisher', 'So far', '<a href="#fehler/behoben">' + fixed.length + ' ' + T('Fehler behoben', fixed.length === 1 ? 'bug fixed' : 'bugs fixed') + '</a>, <a href="#ideen" data-if="fertig">' + done.length + ' ' +
-        T(done.length === 1 ? 'Idee umgesetzt' : 'Ideen umgesetzt', done.length === 1 ? 'idea built' : 'ideas built') + '</a>') + '</dl></div></div></section>' +
+      (last.length ? row('Zuletzt fertig', 'Recently done', '<ul>' + last.map(e => li(e.h, e.x, e.d)).join('') + '</ul>') : '') + '</dl></div></div></section>' +
 
       (tips.length ? '<section class="sec"><div class="wrap two"><div class="head"><h2>' + T('Tipps', 'Tips') + '</h2><p>' + T('Zocki satt bekommen, in Spukmix bis zum Morgen durchhalten, Monster auf Umwege schicken.', 'Keep Zocki full, make it to the morning in Spukmix, send monsters on detours.') +
         '</p></div><div><div class="rows">' + tips.map(gRow).join('') + '</div><p class="after"><a class="more" href="#artikel"><span>' + T('Alle ' + guides.length + ' Tipps', 'All ' + guides.length + ' tips') + '</span></a></p></div></div></section>' : '') +
@@ -286,11 +296,50 @@
       '<div class="cta"><a class="more" href="#melden" data-k="fehler"><span>' + T('Mit dem Formular schreiben', 'Use the form') + '</span></a></div></div>' + art('zocki', 'sticker') + '</div></section>' + foot();
   }
   function post(p) {
-    const k = PK[p.k] || PK.info, x = F(p, 'x'), long = x.length > 260, pic = p.g && tileOf(p.g) ? art(p.g) : '';
-    return '<article class="post' + (pic ? ' b' : '') + '" id="p-' + esc(p.id) + '"><div><p class="d">' + fmtDate(p.d) + ' · ' + T(k[0], k[1]) + newBadge(p.d) + '</p><h3>' + esc(F(p, 't')) + '</h3></div>' + pic +
-      '<div class="tx' + (long ? ' clamp' : '') + '">' + md(x) + '</div><div class="pf">' + (long ? '<button class="lk" data-more>' + T('Weiterlesen', 'Read more') + '</button>' : '') + likeBtn(p.id, 'heart') + '</div></article>';
+    const k = PK[p.k] || PK.info, x = F(p, 'x'), long = x.length > 260, pic = p.g && tileOf(p.g) ? art(p.g) : '', auch = (p.auch || []).filter(a => tileOf(a[0]));
+    return '<article class="post' + (pic ? ' b' : '') + (auch.length ? ' lang' : '') + '" id="p-' + esc(p.id) + '"><div><p class="d">' + fmtDate(p.d) + ' · ' + T(k[0], k[1]) + newBadge(p.d) + '</p><h3>' + esc(F(p, 't')) + '</h3></div>' + pic +
+      '<div class="tx' + (long ? ' clamp' : '') + '">' + md(x) + '</div>' + (auch.length ? '<div class="auch">' + auch.map(a => '<span>' + art(a[0]) + '<b>' + esc(tName(tileOf(a[0]))) + '</b><small>' + esc(T(a[1], a[2])) + '</small></span>').join('') + '</div>' : '') +
+      '<div class="pf">' + (long ? '<button class="lk" data-more>' + T('Weiterlesen', 'Read more') + '</button>' : '') + likeBtn(p.id, 'heart') + '</div></article>';
   }
   const PN = 4;   // so viele Neuigkeiten zeigt der Start zuerst, der Rest kommt mit „Ältere Neuigkeiten“
+
+  // ---------- Schieber „Vor 3 Monaten / Heute“: zwei kurze Filme aus der Tor-Truppe (ohne Ton), gemacht mit tools/schieber/ ----------
+  const ALT = '2026-09-26';   // Tag der allerersten Tor-Truppe. Die Zeit-Angabe zählt von selbst weiter.
+  function vorZeit(d) {
+    const [y, m, t] = d.split('-').map(Number), n = new Date();
+    const k = Math.max(1, (n.getFullYear() - y) * 12 + n.getMonth() + 1 - m - (n.getDate() < t ? 1 : 0)), j = Math.floor(k / 12);
+    return j ? T('vor ' + j + (j === 1 ? ' Jahr' : ' Jahren'), j + (j === 1 ? ' year' : ' years') + ' ago') : T('vor ' + k + (k === 1 ? ' Monat' : ' Monaten'), k + (k === 1 ? ' month' : ' months') + ' ago');
+  }
+  const film = (n, cls, txt) => '<video' + (cls ? ' class="' + cls + '"' : '') + ' src="img/tor-truppe-' + n + '.mp4" poster="img/tor-truppe-' + n + '.webp" width="560" height="1214" muted loop playsinline disablepictureinpicture preload="none" role="img" aria-label="' + esc(txt) + '"></video>';
+  // Der Griff wandert, bis ihn jemand anfasst: [Zeit in ms, Platz in %]. Filme und Griff laufen nur, solange man sie sieht.
+  const WEG = [[0, 50], [900, 50], [2500, 14], [4500, 14], [6500, 84], [7900, 84], [9400, 50]];
+  let schieberAus = null;
+  function schieber() {
+    if (schieberAus) schieberAus();
+    const bar = $('#bar'); if (!bar) return;
+    const box = bar.closest('.ba'), V = $$('video', box), stell = p => box.style.setProperty('--n', p.toFixed(2));
+    const spar = !!(navigator.connection && navigator.connection.saveData);
+    let von = !RM, da = false, raf = 0, t = 0, vor = 0;
+    V.forEach(v => { v.muted = true; });   // Handys spielen nur stumme Filme von selbst ab
+    const lauf = z => {
+      raf = 0; if (!von || !da) return;
+      t = (t + (vor ? Math.min(60, z - vor) : 0)) % WEG[WEG.length - 1][0]; vor = z;
+      let i = 1; while (WEG[i][0] < t) i++;
+      const a = WEG[i - 1], b = WEG[i], k = (t - a[0]) / (b[0] - a[0]), p = a[1] + (b[1] - a[1]) * (k < .5 ? 4 * k * k * k : 1 - Math.pow(2 - 2 * k, 3) / 2);
+      stell(p); bar.value = p; raf = requestAnimationFrame(lauf);
+    };
+    const an = () => { if (von && da && !raf) { vor = 0; raf = requestAnimationFrame(lauf); } };
+    const halt = () => { von = false; };
+    ['pointerdown', 'keydown', 'input'].forEach(n => bar.addEventListener(n, halt));
+    bar.addEventListener('input', () => stell(+bar.value));
+    const seh = e => {
+      da = e[e.length - 1].isIntersecting; an();
+      if (!RM && !spar) V.forEach(v => { if (da) { const q = v.play(); if (q && q.catch) q.catch(() => { /* dann bleibt das Standbild */ }); } else v.pause(); });
+    };
+    const io = window.IntersectionObserver ? new IntersectionObserver(seh, { threshold: .25 }) : null;
+    if (io) io.observe($('.bas', box)); else seh([{ isIntersecting: true }]);
+    schieberAus = () => { da = false; von = false; if (raf) cancelAnimationFrame(raf); if (io) io.disconnect(); schieberAus = null; };
+  }
 
   // ---------- Persönlich: Begrüßung und „Seit deinem letzten Besuch“ (nur für alle, die schon einmal da waren) ----------
   // Spitzname aus der Helfer-Karte oder aus dem Melde-Formular – beides nur auf diesem Handy gemerkt.
@@ -372,7 +421,7 @@
     }
     const s = SHOT[a.a], more = guides.filter(x => x !== a).slice(0, 3);
     return '<section class="page"><div class="wrap read' + (s ? (s[1] ? ' quer' : ' hoch') : '') + '"><div class="rh"><a class="back" href="#artikel">' + T('Alle Tipps', 'All tips') + '</a><h1>' + esc(F(a, 't')) + '</h1><p class="lead">' + esc(F(a, 's')) + '</p></div>' +
-      (s ? '<div class="shot"><div class="phone"><img src="img/tipps/' + s[0] + '-' + (EN && s[0] !== 'lern' ? 'en' : 'de') + '.webp" alt="' + esc(areaName(a.a)) + '"></div></div>' : '') +
+      (s ? '<div class="shot"><div class="phone"><img src="img/tipps/' + s[0] + '-' + (EN && s[0] !== 'lern' ? 'en' : 'de') + '.webp" ' + (s[1] ? 'width="1083" height="500"' : 'width="500" height="1083"') + ' alt="' + esc(areaName(a.a)) + '"></div></div>' : '') +
       '<div class="rt"><div class="tx">' + md(F(a, 'x')) + '</div><div class="pf">' + likeBtn(a.id, 'heart') + '<a class="more" href="#melden" data-k="frage" data-a="' + esc(a.a) + '"><span>' + T('Noch eine Frage dazu?', 'Still have a question?') + '</span></a></div></div></div></section>' +
       (more.length ? '<section class="sec"><div class="wrap two"><div class="head"><h2>' + T('Mehr Tipps', 'More tips') + '</h2></div><div class="rows">' + more.map(gRow).join('') + '</div></div></section>' : '') + foot();
   }
@@ -405,6 +454,7 @@
       l.map(b => '<a class="rw k" href="#fehler/' + esc(b.id) + '">' + thumb(b) + '<span><b>' + esc(F(b, 't')) + '</b><small>' + esc(areaName(b.a)) + ', ' +
         (b.s === 'kein' ? T('kein Fehler', 'not a bug') : T('behoben am', 'fixed on') + ' ' + fmtDate(b.f || b.d)) + '</small></span></a>').join('') + '</div></details></div>';
   }
+  function neueListe() { const l = $('#blist'); l.innerHTML = bugList(); l.classList.remove('frisch'); void l.offsetWidth; l.classList.add('frisch'); }
   function bugList() {
     const q = fold(st.bq).trim();
     const l = bugs.filter(b => ACT(b) && (!BGRP[st.bf] || BGRP[st.bf].includes(b.s)) && (!st.ba || b.a === st.ba) &&
@@ -430,21 +480,23 @@
   }
 
   // ---------- Reiter: Ideen ----------
-  const IGRP = { alle: null, plan: ['geplant', 'arbeit'], fertig: ['fertig'], idee: ['idee'], nein: ['nein'] };
-  const IORD = { arbeit: 0, geplant: 1, idee: 2, fertig: 3, nein: 4 };
+  // Drei Gruppen: „Daran baue ich gerade“ (arbeit, große Bilder aus img/ideen/), „Das überlege ich noch“ (geplant, idee), „Schon umgesetzt“ (fertig, zugeklappt).
+  // „nein“ steht nirgends in der Liste, geht aber über den Direkt-Link (#ideen/I-…) auf, z. B. aus einer Antwort-E-Mail.
   function vIdeas() {
-    const cnt = g => ideas.filter(x => !IGRP[g] || IGRP[g].includes(x.s)).length;
-    return page(T('Ideen', 'Ideas'), T('Was ihr euch wünscht und was daraus wird.', 'What you wish for and what becomes of it.'),
-      '<div class="chips" role="group">' + [['alle', 'Alle', 'All'], ['plan', 'Geplant', 'Planned'], ['fertig', 'Fertig', 'Done'], ['idee', 'Ideen', 'Ideas'], ['nein', 'Passt nicht', 'Not planned']]
-        .filter(c => cnt(c[0]) || st.idf === c[0]).map(c => '<button data-if="' + c[0] + '" aria-pressed="' + (st.idf === c[0]) + '">' + T(c[1], c[2]) + ' <small>' + cnt(c[0]) + '</small></button>').join('') + '</div>' +
-      '<div id="ilist">' + ideaList() + '</div>',
+    const neu = (a, b) => String(b.u || b.d).localeCompare(String(a.u || a.d)), bau = ideas.filter(x => x.s === 'arbeit'), denk = ideas.filter(x => x.s === 'geplant' || x.s === 'idee').sort((a, b) => (a.s === b.s ? 0 : a.s === 'geplant' ? -1 : 1));
+    const weg = ideas.filter(x => x.s === 'fertig').sort(neu), hit = focusId && ideas.find(x => x.id === focusId && (x.s === 'fertig' || x.s === 'nein'));
+    return page(T('Ideen', 'Ideas'), T('Was gerade entsteht und worüber ich noch nachdenke.', 'What’s in the works and what I’m still thinking about.'),
+      (hit ? idea(hit) : '') +
+      (bau.length ? '<h2 class="grp">' + T('Daran baue ich gerade', 'What I’m building') + '</h2><p class="grpn">' + T('Das alles kommt mit einem der nächsten Updates.', 'All of this comes with one of the next updates.') + '</p><div class="bauen">' + bau.map(gross).join('') + '</div>' : '') +
+      (denk.length ? '<h2 class="grp">' + T('Das überlege ich noch', 'Still thinking about it') + '</h2><p class="grpn">' + T('Willst du etwas davon? Dann stimm ab.', 'Want any of these? Then vote.') + '</p>' + denk.map(idea).join('') : '') +
+      (weg.length ? '<div class="qs fix" id="i-fertig"><details' + (focusId === 'fertig' ? ' open' : '') + '><summary>' + T('Schon umgesetzt', 'Already built') + ' <small>(' + weg.length + ')</small></summary><div class="rows">' +
+        weg.map(x => '<a class="rw k" href="#ideen/' + esc(x.id) + '">' + thumb(x) + '<span><b>' + esc(F(x, 't')) + '</b><small>' + fmtDate(x.u || x.d) + '</small></span></a>').join('') + '</div></details></div>' : ''),
       '<p class="after"><a class="btn" href="#melden" data-k="idee">' + I('bulb') + T('Idee schicken', 'Send an idea') + '</a></p>');
   }
-  function ideaList() {
-    const l = ideas.filter(x => !IGRP[st.idf] || IGRP[st.idf].includes(x.s))
-      .sort((a, b) => (IORD[a.s] - IORD[b.s]) || String(b.u || b.d).localeCompare(String(a.u || a.d)));
-    return l.length ? l.map(idea).join('') : '<p class="none">' + T('Hier ist gerade nichts.', 'Nothing here right now.') + '</p>';
-  }
+  // Große Karte: echtes Bild aus der neuen Fassung (Feld b in daten/ideen.js → img/ideen/<b>.webp, mit bl: 1 je Sprache ein eigenes: <b>-de, <b>-en)
+  const gross = x => '<article class="idee' + (focusId === x.id ? ' hit' : '') + '" id="i-' + esc(x.id) + '">' +
+    (x.b ? '<img class="gr" src="img/ideen/' + esc(x.b) + (x.bl ? (EN ? '-en' : '-de') : '') + '.webp" width="1000" height="500" alt="" loading="lazy">' : thumb(x)) +
+    '<h3>' + esc(F(x, 't')) + newBadge(x.d, x.u) + '</h3><div class="tx">' + md(F(x, 'x')) + '</div>' + reply(F(x, 'r')) + credit(x.by) + '<div class="f">' + likeBtn(x.id, 'heart') + '</div></article>';
   function idea(x) {
     return item(x, IS[x.s] || IS.idee, esc(areaName(x.a)), '#ideen', (F(x, 'x') ? '<div class="tx">' + md(F(x, 'x')) + '</div>' : '') + reply(F(x, 'r')),
       x.s === 'fertig' ? likeBtn(x.id, 'heart') : x.s === 'nein' ? '' : likeBtn(x.id, 'thumb') + meBtn(x.id, 'Etwas ergänzen', 'Add details'));
@@ -631,36 +683,63 @@
 
   // ---------- Anzeigen ----------
   const VIEWS = { start: vStart, fehler: vBugs, melden: vReport, ideen: vIdeas, helfer: vHelp, artikel: vArticles };
-  function render() { const v = $('#view'); v.innerHTML = VIEWS[cur](); v.className = 'v-' + cur; }
+  function render() { const v = $('#view'); v.innerHTML = VIEWS[cur](); v.className = 'v-' + cur; schieber(); }
+  // ---------- Seitenwechsel: kurze Übergänge (rund 0,3 s, css „Übergänge“) ----------
+  // Ein Reiter weiter rechts kommt von rechts, einer weiter links von links (--d). Kann der Browser „View Transitions“, schiebt sich die alte
+  // Seite dabei hinaus, und beim Öffnen eines Tipps wird aus dem kleinen Bild das Handy. Sonst kommt nur die neue Seite herein (Klasse rein).
+  // Wer im Handy „Animationen aus“ eingestellt hat (RM), bekommt alles ohne Bewegung.
+  const RANG = { start: 0, artikel: .3, fehler: 1, melden: 2, ideen: 3, helfer: 4 };
+  const rang = (t, f) => RANG[t] + (PAGES[t] && f ? .3 : 0);
+  const sicht = el => { if (!el) return null; const r = el.getBoundingClientRect(); return r.bottom > 70 && r.top < innerHeight - 40 ? el : null; };
+  // Bild eines Tipps: in der Liste die kleine Kachel, auf der Lese-Seite das Handy
+  const tippBild = (tab, f, id) => (tab === 'artikel' && f ? $('#view .shot .phone') : $('#view a.rw[href="#artikel/' + id + '"] .art'));
+  // Zurück-Taste: wieder an die alte Stelle (stelle = Seite → Höhe). Getippte Links fangen oben an.
+  const stelle = {}; let ort = '', getippt = false;
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   function route() {
     const h = decodeURIComponent((location.hash || '').slice(1)).split('/');
-    const tab = TABS.includes(h[0]) || PAGES[h[0]] ? h[0] : 'start', same = tab === cur && (!PAGES[tab] || (h[1] || '') === focusId);
-    focusId = h[1] || '';
-    if (tab === 'melden' && cur && cur !== 'melden') st.thx = false;
-    cur = tab; dots[tabOf(tab)] = false;
-    if (focusId && tab === 'fehler') { st.bf = 'alle'; st.ba = ''; st.bq = ''; }
-    if (focusId && tab === 'ideen') st.idf = 'alle';
-    paintChrome(); render(); voteBar();
-    if (focusId && !PAGES[tab]) { const el = document.getElementById('i-' + focusId); if (el) setTimeout(() => el.scrollIntoView({ block: 'center', behavior: RM ? 'auto' : 'smooth' }), 80); }
-    else if (!same) window.scrollTo(0, 0);
+    const tab = TABS.includes(h[0]) || PAGES[h[0]] ? h[0] : 'start', f = h[1] || '', alt = cur, altF = focusId, same = tab === alt && (!PAGES[tab] || f === altF), zurueck = !getippt;
+    getippt = false;
+    const zeig = () => {
+      cur = tab; focusId = f; ort = tab + '/' + f; dots[tabOf(tab)] = false;
+      if (tab === 'melden' && alt && alt !== 'melden') st.thx = false;
+      if (f && tab === 'fehler') { st.bf = 'alle'; st.ba = ''; st.bq = ''; }
+      paintChrome(); render(); voteBar();
+      const el = f && !PAGES[tab] && document.getElementById('i-' + f);
+      if (el) { if (same && !RM) setTimeout(() => el.scrollIntoView({ block: 'center', behavior: 'smooth' }), 80); else el.scrollIntoView({ block: 'center' }); }
+      else if (!same) window.scrollTo(0, (alt && zurueck && stelle[ort]) || 0);
+    };
+    if (!alt || same || RM) { zeig(); return; }
+    $('#tabs').classList.add('geht');   // ab jetzt hüpft das Bildchen des neuen Reiters kurz
+    document.documentElement.style.setProperty('--d', rang(tab, f) >= rang(alt, altF) ? 1 : -1);
+    if (!document.startViewTransition) { zeig(); const v = $('#view'); v.classList.add('rein'); setTimeout(() => v.classList.remove('rein'), 400); return; }
+    const id = tab === 'artikel' && f ? f : alt === 'artikel' ? altF : '', a = id && !(tab === 'artikel' && f && alt === 'artikel' && altF) ? sicht(tippBild(alt, altF, id)) : null;
+    if (a) a.style.viewTransitionName = 'bild';
+    const vt = document.startViewTransition(() => {
+      zeig(); const b = a && sicht(tippBild(tab, f, id)); if (!b) return null;
+      b.style.viewTransitionName = 'bild'; vt.finished.then(() => { b.style.viewTransitionName = ''; }, () => { /* abgebrochen: egal */ });
+      const im = $('img', b);   // Tipp öffnen: ganz kurz auf das Bild im Handy warten, damit es nicht leer hereinkommt
+      return im && !im.complete ? Promise.race([im.decode().catch(() => { /* kein Bild, kein Problem */ }), new Promise(ok => setTimeout(ok, 180))]) : null;
+    });
+    vt.ready.catch(() => { /* schneller Doppel-Tipp: Der erste Übergang fällt aus, die Seite stimmt trotzdem */ });
   }
   // Feine Linie unter dem Kopf, sobald gescrollt ist
-  const line = () => $('#top').classList.toggle('line', window.scrollY > 6);
+  const line = () => { stelle[ort] = window.scrollY; $('#top').classList.toggle('line', window.scrollY > 6); };
   window.addEventListener('scroll', line, { passive: true });
 
   // ---------- Bedienung ----------
   document.addEventListener('click', e => {
     const t = e.target.closest('button, a, [data-more]');
     if (!t) return;
+    if (t.tagName === 'A' && (t.getAttribute('href') || '')[0] === '#') getippt = t.getAttribute('href') !== location.hash;
     if (t.dataset.k) {
       setDraftK(t.dataset.k, '', t.dataset.a || '');
       if (t.dataset.g && pickList(draft.a).some(x => x.id === t.dataset.g)) { draft.g = t.dataset.g; LS.set('draft', draft); }
     }
     if (t.dataset.fav) { fav = t.dataset.fav; LS.set('fav', fav); st.favPick = false; st.fq = ''; paintFav(true); return; }
     if (t.dataset.go) { e.preventDefault(); const el = document.getElementById(t.dataset.go); if (el) el.scrollIntoView({ block: 'start', behavior: RM ? 'auto' : 'smooth' }); return; }
-    if (t.dataset.bf) { st.bf = t.dataset.bf; if (cur === 'fehler') { e.preventDefault(); $$('.chips:not(.achips) button').forEach(c => c.setAttribute('aria-pressed', String(c === t))); $('#blist').innerHTML = bugList(); } return; }
-    if (t.dataset.if) { st.idf = t.dataset.if; if (cur === 'ideen') { e.preventDefault(); $$('.chips button').forEach(c => c.setAttribute('aria-pressed', String(c === t))); $('#ilist').innerHTML = ideaList(); } return; }
-    if (t.dataset.ba != null && cur === 'fehler') { e.preventDefault(); st.ba = t.dataset.ba; $$('.achips button').forEach(c => c.setAttribute('aria-pressed', String(c === t))); $('#blist').innerHTML = bugList(); return; }
+    if (t.dataset.bf) { st.bf = t.dataset.bf; if (cur === 'fehler') { e.preventDefault(); $$('.chips:not(.achips) button').forEach(c => c.setAttribute('aria-pressed', String(c === t))); neueListe(); } return; }
+    if (t.dataset.ba != null && cur === 'fehler') { e.preventDefault(); st.ba = t.dataset.ba; $$('.achips button').forEach(c => c.setAttribute('aria-pressed', String(c === t))); neueListe(); return; }
     if (t.dataset.area) {
       const a = t.dataset.area; if (a !== draft.a) { draft.a = a; draft.g = ''; st.gq = ''; }
       $$('#arow .atile').forEach(b => { const on = b === t; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
@@ -674,7 +753,7 @@
     if (t.dataset.me) {
       const r = findRef(t.dataset.me);
       setDraftK(t.dataset.me[0] === 'I' ? 'idee' : 'fehler', t.dataset.me, r && r.a);
-      location.hash = '#melden'; return;
+      getippt = true; location.hash = '#melden'; return;
     }
     if (t.hasAttribute('data-unref')) { draft.ref = ''; saveDraft(); t.parentNode.hidden = true; formChanged(); return; }
     switch (t.id) {
@@ -699,7 +778,7 @@
   });
   document.addEventListener('input', e => {
     const t = e.target;
-    if (t.id === 'bar') { t.parentNode.style.setProperty('--p', t.value + '%'); return; }   // Griff bei „September / Heute“
+    if (t.id === 'bar') return;   // macht schieber() selbst
     if (t.id === 'bq') { st.bq = t.value; $('#blist').innerHTML = bugList(); return; }
     if (t.id === 'fq') { st.fq = t.value; const fg = $('#fgrid'); if (fg) { fg.innerHTML = favGrid(); fg.scrollTop = 0; } return; }
     if (t.id === 'gq') { st.gq = t.value; const gb = $('#gbox'); if (gb) { gb.innerHTML = gList(); gb.scrollTop = 0; } return; }
