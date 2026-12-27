@@ -234,7 +234,7 @@
   function paintChrome() {
     document.documentElement.lang = EN ? 'en' : 'de';
     const ct = tabOf(cur), ti = cur === 'artikel' ? T('Tipps', 'Tips') : cur === 'start' ? '' : T(TL[cur][1], TL[cur][2]);
-    document.title = (ti ? ti + ' · ' : '') + 'Zockwerk';
+    document.title = ti ? ti + ' · Zockwerk' : T('Zockwerk: die Werkstatt von Zockmix', 'Zockwerk: the Zockmix workshop');
     $$('.langsw button').forEach(b => b.setAttribute('aria-pressed', String((b.dataset.l === 'en') === EN)));
     [['#tabs', 1], ['#nav', 0]].forEach(([s, ic]) => {
       const el = $(s);
