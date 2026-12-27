@@ -32,3 +32,5 @@ Seit 13.11.2026 hier (eigene GitHub-Organisation „Zockwerk“). Die alte Adres
 - `img/symbol.png` – App-Symbol in 192 px für Kopfleiste und Tab.
 - Neue Spiele in Zockmix: im Projekt `Zockmix-Support-` `KACHEL_SCALE=1.5 KACHEL_DIR=../Zockmix/store/webseite node tools/kacheln.js`,
   dann `img/kacheln.webp` und `js/spiele.js` hierher kopieren und die Zahl „64“ in `index.html` anpassen.
+
+`google744b47dd1b17dd63.html` gehört zur Google Search Console (Anmeldung bei der Google-Suche, 27.12.2026). Nicht löschen, sonst verliert die Seite dort ihre Bestätigung.
