@@ -259,9 +259,8 @@
     const row = (de, en, v) => '<div><dt>' + T(de, en) + '</dt><dd>' + v + '</dd></div>', wann = vorZeit(ALT);
     const tips = guides.filter(a => a.a !== 'app').concat(guides.filter(a => a.a === 'app')).slice(0, 4);
     return '<section class="hero"><div class="wrap"><div class="hero-text">' + (prevSeen ? '<p class="hey">' + hello() + '</p>' : '') +
-      '<h1>' + T('Hier baue ich ', 'This is where I build ') + '<a href="' + infoUrl() + '">Zockmix</a></h1>' +
-      '<p class="lead">' + T('Was ist neu, was ist kaputt und was kommt als Nächstes? Das steht alles hier. Und wenn dir etwas auffällt, schreib mir.',
-        'What’s new, what’s broken and what’s next? It’s all here. And if you notice something, write to me.') + '</p>' +
+      '<h1>' + T('Hier entsteht ', 'This is where ') + '<a href="' + infoUrl() + '">Zockmix</a>' + T('', ' is made') + '</h1>' +
+      '<p class="lead">' + T('Neue Spiele, Fehler und Ideen, direkt aus der Werkstatt.', 'New games, bugs and ideas, straight from the workshop.') + '</p>' +
       '<a class="was" href="' + infoUrl() + '"><span class="mini">' + ['squad', 'golf', 'zocki'].map(id => art(id)).join('') + '</span><span><b>' + T('Was ist Zockmix?', 'What is Zockmix?') + '</b><small>' +
         T('64 Spiele in einer App. Hier siehst du sie.', '64 games in one app. See them here.') + '</small></span></a>' +
       '<div class="cta"><a class="btn" href="#melden" data-k="fehler">' + I('pencil') + T('Fehler melden', 'Report a bug') + '</a><a class="more" href="#melden" data-k="idee"><span>' + T('Idee schicken', 'Send an idea') + '</span></a></div>' +
