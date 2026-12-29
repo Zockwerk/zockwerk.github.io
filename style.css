@@ -64,7 +64,7 @@ h1, h2, h3 { font-family: var(--head); font-weight: 400; letter-spacing: .005em;
 .phone img, .phone video { display: block; width: 100%; height: auto; aspect-ratio: 360 / 780; object-fit: cover; border-radius: 30px; background: #22244a; }
 .phone.front { width: 248px; left: 12%; top: 22px; z-index: 2; transform: rotate(-4deg); }
 .phone.back { width: 224px; right: 6%; top: 64px; z-index: 1; transform: rotate(7deg); }
-.tile { display: block; aspect-ratio: 3 / 2; border-radius: 14px; background: #3a4bd0 url('img/kacheln.webp') 0 0 / 1000% 800% no-repeat; }
+.tile { display: block; aspect-ratio: 3 / 2; border-radius: 14px; background: #3a4bd0 url('img/kacheln.webp') 0 0 / 1000% 900% no-repeat; }
 .float { position: absolute; z-index: 3; width: 124px; border: 3px solid #fff; border-radius: 16px; box-shadow: 0 16px 28px -14px rgba(28, 29, 58, .65);
   animation: bob 7s ease-in-out infinite alternate; }
 .f1 { left: 0; top: 64px; --r: -8deg; } .f2 { right: 0; top: 10px; --r: 7deg; animation-delay: -2s; }

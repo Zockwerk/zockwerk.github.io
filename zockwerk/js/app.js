@@ -262,7 +262,7 @@
       '<h1>' + T('Hier entsteht ', 'This is where ') + '<a href="' + infoUrl() + '">Zockmix</a>' + T('', ' is made') + '</h1>' +
       '<p class="lead">' + T('Neue Spiele, Fehler und Ideen, direkt aus der Werkstatt.', 'New games, bugs and ideas, straight from the workshop.') + '</p>' +
       '<a class="was" href="' + infoUrl() + '"><span class="mini">' + ['squad', 'golf', 'zocki'].map(id => art(id)).join('') + '</span><span><b>' + T('Was ist Zockmix?', 'What is Zockmix?') + '</b><small>' +
-        T('64 Spiele in einer App. Hier siehst du sie.', '64 games in one app. See them here.') + '</small></span></a>' +
+        T('70 Spiele in einer App. Hier siehst du sie.', '70 games in one app. See them here.') + '</small></span></a>' +
       '<div class="cta"><a class="btn" href="#melden" data-k="fehler">' + I('pencil') + T('Fehler melden', 'Report a bug') + '</a><a class="more" href="#melden" data-k="idee"><span>' + T('Idee schicken', 'Send an idea') + '</span></a></div>' +
       '<p class="plain">' + T('Ohne Anmeldung. Deine Nachricht geht als <span class="nb">E-Mail</span> an mich, sonst nirgendwohin.', 'No sign-up. Your message goes to me by <span class="nb">e-mail</span> and nowhere else.') +
       ' <button class="lk" id="instBtn"' + (instEv ? '' : ' hidden') + '>' + T('Als App aufs Handy legen', 'Put it on your phone as an app') + '</button></p>' + since() + '</div>' +

@@ -83,7 +83,7 @@ h2 { font-size: clamp(34px, 5vw, 54px); }
 .cta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
 
 /* Bilder aus der App (img/kacheln.webp) */
-.art { display: block; flex: none; aspect-ratio: 3 / 2; border-radius: 12px; background: #3a4bd0 url('../img/kacheln.webp') 0 0 / 1000% 800% no-repeat; }
+.art { display: block; flex: none; aspect-ratio: 3 / 2; border-radius: 12px; background: #3a4bd0 url('../img/kacheln.webp') 0 0 / 1000% 900% no-repeat; }
 .art.vier { display: grid; grid-template-columns: 1fr 1fr; background: none; overflow: hidden; } .art.vier .art { border-radius: 0; }
 .art.hub { background: #22244a url('../img/startseite.webp') center / cover no-repeat; }
 .art.frag { display: grid; place-items: center; background: var(--sun); container-type: size; } .art.frag::before { content: '?'; font: 400 34px/1 var(--head); color: var(--ink); }

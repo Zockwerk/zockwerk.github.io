@@ -1,7 +1,7 @@
-/* Zockwerk – Spiele und Bereiche aus Zockmix mit ihrem Platz im Bild img/kacheln.webp (10 Spalten, 8 Zeilen).
-   NICHT VON HAND ÄNDERN – wird von tools/kacheln.js erzeugt (Stand 2026-12-18, 64 Spiele).
+/* Zockwerk – Spiele und Bereiche aus Zockmix mit ihrem Platz im Bild img/kacheln.webp (10 Spalten, 9 Zeilen).
+   NICHT VON HAND ÄNDERN – wird von tools/kacheln.js erzeugt (Stand 2026-12-29, 70 Spiele).
    games: [id, Deutsch, Englisch, Rubrik (action | knobel | strat), Bild-Nr.]   apps: [id, Deutsch, Englisch, Bild-Nr.] */
-window.ZHG = { cols: 10, rows: 8,
+window.ZHG = { cols: 10, rows: 9,
   games: [
     ['squad', 'Tor-Truppe', 'Gate Squad', 'action', 0],
     ['zombie', 'Zombie-Abwehr', 'Zombie Defense', 'action', 1],
@@ -31,9 +31,9 @@ window.ZHG = { cols: 10, rows: 8,
     ['match', 'Juwelen-Tausch', 'Jewel Swap', 'knobel', 25],
     ['memory', 'Memo-Meister', 'Memo Master', 'knobel', 26],
     ['bricks', 'Turm-Baustelle', 'Tower Site', 'knobel', 27],
-    ['sudoku', 'Bilder-Sudoku', 'Picture Sudoku', 'knobel', 28],
-    ['bubble', 'Blasen-Schießen', 'Pop the Bubbles', 'knobel', 29],
-    ['merge', 'Tier-Verschmelzen', 'Animal Merge', 'knobel', 30],
+    ['merge', 'Tier-Verschmelzen', 'Animal Merge', 'knobel', 28],
+    ['sudoku', 'Bilder-Sudoku', 'Picture Sudoku', 'knobel', 29],
+    ['bubble', 'Blasen-Schießen', 'Pop the Bubbles', 'knobel', 30],
     ['dig', 'Schatzsuche', 'Treasure Dig', 'knobel', 31],
     ['mirror', 'Spiegel-Licht', 'Mirror Light', 'knobel', 32],
     ['seek', 'Wimmel-Suche', 'Picture Hunt', 'knobel', 33],
@@ -66,20 +66,26 @@ window.ZHG = { cols: 10, rows: 8,
     ['sneak', 'Heimlich-Hauen', 'Sneaky Bonk', 'strat', 60],
     ['bounce', 'Hüpfburg-Rangelei', 'Bouncy Brawl', 'strat', 61],
     ['balloon', 'Ballon-Mut', 'Balloon Dare', 'strat', 62],
-    ['tongue', 'Zungen-Knoten', 'Tongue Tangle', 'strat', 63]
+    ['tongue', 'Zungen-Knoten', 'Tongue Tangle', 'strat', 63],
+    ['ameisen', 'Ameisen-Bande', 'Ant Crew', 'strat', 64],
+    ['leucht', 'Leuchtturm-Nacht', 'Lighthouse Night', 'strat', 65],
+    ['feuerwerk', 'Feuerwerk-Maler', 'Firework Artist', 'strat', 66],
+    ['drehtuer', 'Dreh-Tür', 'Spin Door', 'strat', 67],
+    ['schatten', 'Schatten-Eis', 'Shady Scoops', 'strat', 68],
+    ['kraken', 'Kraken-Koch', 'Kraken Cook', 'strat', 69]
   ],
   apps: [
-    ['zocki', 'Zocki', 'Zocki', 64],
-    ['beatmix', 'Beatmix', 'Beatmix', 65],
-    ['malmix', 'Malmix', 'Malmix', 66],
-    ['quizmix', 'Quizmix', 'Quizmix', 67],
-    ['chillmix', 'Chillmix', 'Chillmix', 68],
-    ['baumix', 'Baumix', 'Baumix', 69],
-    ['handysim', 'Handy-Simulator', 'Phone Simulator', 70],
-    ['pcsim', 'PC-Simulator', 'PC Simulator', 71],
-    ['konsolensim', 'Konsolen-Simulator', 'Console Simulator', 72],
-    ['burg', 'Insel-Wacht', 'Isle Guard', 73],
-    ['spukmix', 'Spukmix', 'Spukmix', 74],
-    ['lernmix', 'Lernmix', 'Lernmix', 75]
+    ['zocki', 'Zocki', 'Zocki', 70],
+    ['beatmix', 'Beatmix', 'Beatmix', 71],
+    ['malmix', 'Malmix', 'Malmix', 72],
+    ['quizmix', 'Quizmix', 'Quizmix', 73],
+    ['chillmix', 'Chillmix', 'Chillmix', 74],
+    ['baumix', 'Baumix', 'Baumix', 75],
+    ['handysim', 'Handy-Simulator', 'Phone Simulator', 76],
+    ['pcsim', 'PC-Simulator', 'PC Simulator', 77],
+    ['konsolensim', 'Konsolen-Simulator', 'Console Simulator', 78],
+    ['burg', 'Insel-Wacht', 'Isle Guard', 79],
+    ['spukmix', 'Spukmix', 'Spukmix', 80],
+    ['lernmix', 'Lernmix', 'Lernmix', 81]
   ]
 };
