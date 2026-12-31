@@ -20,7 +20,7 @@
   const infoUrl = f => INFO + (f || '') + '#' + (EN ? 'en' : 'de');   // die große Zockmix-Seite, gleich in der richtigen Sprache
 
   // ---------- Sprache ----------
-  let EN = (() => { const l = LS.get('lang', ''); return l ? l === 'en' : !/^de/i.test(navigator.language || 'de'); })();
+  let EN = (() => { const l = LS.get('lang', ''); return l ? l === 'en' : !/^de/i.test(navigator.language || 'de') && !/(^|[^u])bot\b|google-|googleother|crawler|spider|bingpreview/i.test(navigator.userAgent || ''); })();   // Suchmaschinen lesen mit englischem Browser ein und bekommen die deutsche Hauptfassung
   const T = (de, en) => (EN ? en : de);
   const F = (o, k) => (o && ((EN && o.en && o.en[k]) || (o.de && o.de[k]))) || '';
   const fmtDate = d => {

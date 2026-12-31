@@ -1,8 +1,11 @@
 /* Sprachwahl der Zockmix-Infoseite: steht nur in der Adresse (#de / #en) – keine Cookies, nichts wird gespeichert.
-   Ohne Angabe: Sprache des Browsers. Links zu den anderen Seiten nehmen die Sprache mit. */
+   Ohne Angabe: Sprache des Browsers. Links zu den anderen Seiten nehmen die Sprache mit.
+   Suchmaschinen lesen mit englischem Browser ein (Googlebot: en-US). Sie bekommen die deutsche Hauptfassung, genau wie sie in der Datei steht,
+   sonst steht die Seite in der deutschen Google-Suche mit englischem Titel (gemeldet am 31.12.2026). */
 (function () {
   var D = document.documentElement;
-  function pick() { var h = (location.hash || '').slice(1); return h === 'de' || h === 'en' ? h : /^de/i.test(navigator.language || '') ? 'de' : 'en'; }
+  var suche = /(^|[^u])bot\b|google-|googleother|crawler|spider|bingpreview/i.test(navigator.userAgent || '');   /* [^u]: Handys der Marke Cubot sind keine Suchmaschine */
+  function pick() { var h = (location.hash || '').slice(1); return h === 'de' || h === 'en' ? h : suche || /^de/i.test(navigator.language || '') ? 'de' : 'en'; }
   function set(l, push) {
     D.lang = l;
     document.title = D.getAttribute('data-t-' + l) || document.title;

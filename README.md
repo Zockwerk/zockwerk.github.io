@@ -35,4 +35,10 @@ Seit 13.11.2026 hier (eigene GitHub-Organisation „Zockwerk“). Die alte Adres
   `1000% 900%` in `style.css` und die festen Plätze `data-n`/`background-position` in `index.html` (am 29.12.2026 so gemacht, 9 Zeilen).
 - `img/teilen.jpg` macht seit 29.12.2026 `node tools/webseite/teilen.js` im Zockmix-Projekt (Zahl der Spiele kommt von selbst).
 
+## Google-Suche (31.12.2026)
+
+- Google liest mit englischem Browser ein. `lang.js` (und `zockwerk/js/app.js`) geben Suchmaschinen deshalb die deutsche Hauptfassung, sonst steht in der Suche ein englischer Titel.
+- In `index.html` steht für Google der Name der Seite („Zockmix“, `WebSite`) und was Zockmix ist (`MobileApplication`). Ohne das schreibt Google „GitHub“ über den Treffer. Bei einer neuen Spiele-Zahl auch dort ändern.
+- Nach Änderungen das Datum (`lastmod`) in `sitemap.xml` nachziehen, dann in der Search Console die Adresse oben eintippen und „Indexierung beantragen“. Bis Google die Seite neu gelesen hat, dauert es einige Tage bis Wochen.
+
 `google744b47dd1b17dd63.html` gehört zur Google Search Console (Anmeldung bei der Google-Suche, 27.12.2026). Nicht löschen, sonst verliert die Seite dort ihre Bestätigung.
